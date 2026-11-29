@@ -3,18 +3,18 @@ import { personal, social } from "@/data/config";
 
 export function Footer() {
   return (
-    <footer className="border-t border-zinc-800/80 bg-zinc-950/60 backdrop-blur-sm">
+    <footer className="border-t border-[var(--border)] bg-[var(--bg-primary)]/60 backdrop-blur-sm">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Brand Logo */}
-        <span className="font-mono text-sm font-bold text-zinc-400 tracking-wider">
-          <span className="text-violet-400">&lt;</span>
+        <span className="font-mono text-sm font-bold text-[var(--text-secondary)] tracking-wider">
+          <span className="text-[var(--accent)]">&lt;</span>
           {personal.name.toLowerCase().replace(" ", "-")}
-          <span className="text-violet-400">/&gt;</span>
+          <span className="text-[var(--accent)]">/&gt;</span>
         </span>
 
         {/* Credit */}
-        <p className="text-xs text-zinc-400">
-          Crafted with 💜 using Next.js &amp; Tailwind CSS.
+        <p className="text-xs text-[var(--text-muted)]">
+          Crafted with 💙 using Next.js &amp; Tailwind CSS.
         </p>
 
         {/* Social Links */}
@@ -25,7 +25,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="text-zinc-400 hover:text-violet-400 transition-colors"
+              className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
               <Github size={17} />
             </a>
@@ -36,7 +36,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="text-zinc-400 hover:text-violet-400 transition-colors"
+              className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
               <Linkedin size={17} />
             </a>
@@ -47,7 +47,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Profile"
-              className="text-zinc-400 hover:text-violet-400 transition-colors"
+              className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
               <Instagram size={17} />
             </a>

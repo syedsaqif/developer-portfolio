@@ -3,6 +3,7 @@
 import { MapPin, GraduationCap, Code2, Rocket, ArrowUpRight } from "lucide-react";
 import { personal, social } from "@/data/config";
 import { Section, SectionHeading, FadeIn } from "@/components/ui";
+import { SpotlightCard } from "@/components/SpotlightCard";
 
 const highlights = [
   {
@@ -43,11 +44,11 @@ export function About() {
           />
 
           <FadeIn>
-            <div className="space-y-4 text-base sm:text-lg text-zinc-300 leading-relaxed">
+            <div className="space-y-4 text-base sm:text-lg text-[var(--text-primary)] leading-relaxed">
               <p>
                 {personal.bio}
               </p>
-              <p>
+              <p className="text-[var(--text-secondary)]">
                 I prioritize clean architecture, maintainability, and building responsive, accessible interfaces connected to robust backend services. Always eager to learn, contribute to open source, and build alongside great engineering teams.
               </p>
             </div>
@@ -58,7 +59,7 @@ export function About() {
                   href={social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/70 px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-200 hover:border-violet-500/40 hover:text-white transition-all"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--border-accent)] hover:text-[var(--text-heading)] transition-all cursor-pointer"
                 >
                   <span>GitHub Profile</span>
                   <ArrowUpRight size={15} />
@@ -69,7 +70,7 @@ export function About() {
                   href={social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/70 px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-200 hover:border-violet-500/40 hover:text-white transition-all"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--border-accent)] hover:text-[var(--text-heading)] transition-all cursor-pointer"
                 >
                   <span>LinkedIn Connect</span>
                   <ArrowUpRight size={15} />
@@ -82,26 +83,26 @@ export function About() {
         {/* Right Column: 4 Highlight Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           {highlights.map(({ icon: Icon, label, title, subtitle }, index) => (
-            <FadeIn key={label} delay={index * 0.06}>
-              <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/50 p-5 sm:p-6 backdrop-blur-sm flex flex-col justify-between h-full hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-950/10 transition-all">
+            <SpotlightCard key={label} delay={index * 0.08} className="p-5 sm:p-6">
+              <div className="flex flex-col justify-between h-full">
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--accent-dim)] border border-[var(--border-accent)] flex items-center justify-center text-[var(--accent)] mb-3.5">
                     <Icon size={18} />
                   </div>
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-400 mb-1">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--text-muted)] mb-1">
                     {label}
                   </p>
-                  <p className="text-sm sm:text-base font-bold text-zinc-100 leading-snug">
+                  <p className="text-sm sm:text-base font-bold text-[var(--text-heading)] leading-snug">
                     {title}
                   </p>
                 </div>
                 {subtitle && (
-                  <p className="text-xs text-zinc-400 mt-3 pt-2.5 border-t border-zinc-800/70">
+                  <p className="text-xs text-[var(--text-muted)] mt-3 pt-2.5 border-t border-[var(--border)]">
                     {subtitle}
                   </p>
                 )}
               </div>
-            </FadeIn>
+            </SpotlightCard>
           ))}
         </div>
       </div>

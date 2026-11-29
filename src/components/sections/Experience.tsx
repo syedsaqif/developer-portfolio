@@ -2,7 +2,8 @@
 
 import { Trophy, Briefcase, Award, BookOpen, ExternalLink } from "lucide-react";
 import { achievements, type AchievementType, type Achievement } from "@/data/config";
-import { Section, SectionHeading, FadeIn } from "@/components/ui";
+import { Section, SectionHeading } from "@/components/ui";
+import { SpotlightCard } from "@/components/SpotlightCard";
 
 const typeConfig: Record<
   AchievementType,
@@ -10,23 +11,23 @@ const typeConfig: Record<
 > = {
   hackathon: {
     icon: Trophy,
-    accent: "#f59e0b",
+    accent: "var(--warning)",
     bg: "rgba(245,158,11,0.08)",
   },
   activity: {
     icon: BookOpen,
-    accent: "#60a5fa",
-    bg: "rgba(96,165,250,0.08)",
+    accent: "var(--accent)",
+    bg: "var(--accent-dim)",
   },
   award: {
     icon: Award,
-    accent: "#34d399",
+    accent: "var(--success)",
     bg: "rgba(52,211,153,0.08)",
   },
   certification: {
     icon: Briefcase,
-    accent: "var(--violet)",
-    bg: "var(--violet-dim)",
+    accent: "var(--accent)",
+    bg: "var(--accent-dim)",
   },
 };
 
@@ -35,11 +36,11 @@ function AchievementCard({ item, index }: { item: Achievement; index: number }) 
   const Icon = cfg.icon;
 
   return (
-    <FadeIn delay={index * 0.07}>
-      <div className="card-surface p-6 flex gap-4 hover:border-[var(--border-hover)]">
+    <SpotlightCard delay={index * 0.07} className="p-6">
+      <div className="flex gap-4">
         <div
           className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-          style={{ background: cfg.bg, border: `1px solid ${cfg.accent}22` }}
+          style={{ background: cfg.bg, border: `1px solid color-mix(in srgb, ${cfg.accent} 15%, transparent)` }}
         >
           <Icon size={18} style={{ color: cfg.accent }} />
         </div>
@@ -47,10 +48,10 @@ function AchievementCard({ item, index }: { item: Achievement; index: number }) 
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2 flex-wrap mb-1">
             <div>
-              <span className="mono-label text-[10px]" style={{ color: cfg.accent }}>
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest" style={{ color: cfg.accent }}>
                 {item.type}
               </span>
-              <h3 className="text-base font-semibold text-[var(--text-primary)] leading-snug">
+              <h3 className="text-base font-semibold text-[var(--text-heading)] leading-snug">
                 {item.title}
               </h3>
             </div>
@@ -64,7 +65,7 @@ function AchievementCard({ item, index }: { item: Achievement; index: number }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="View verification link"
-                  className="text-[var(--text-muted)] hover:text-[var(--violet)] transition-colors"
+                  className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
                 >
                   <ExternalLink size={13} />
                 </a>
@@ -77,12 +78,11 @@ function AchievementCard({ item, index }: { item: Achievement; index: number }) 
           </p>
         </div>
       </div>
-    </FadeIn>
+    </SpotlightCard>
   );
 }
 
 export function Experience() {
-  // If no confirmed achievements are available, hide the section entirely
   if (achievements.length === 0) {
     return null;
   }
