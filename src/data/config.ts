@@ -58,6 +58,23 @@ export const skills = [
 // ─── Projects ────────────────────────────────────────────────
 export const projects = [
   {
+    id: "agentgate",
+    title: "AgentGate",
+    description: "A financial safety gateway for AI agents.",
+    longDescription:
+      "AgentGate checks payment requests from AI agents against spending limits, flags risky transactions for human approval, and records each decision in a verifiable audit trail.",
+    tags: ["React", "TypeScript", "FastAPI", "SQLite"],
+    githubUrl: "https://github.com/syedsaqif/AgentGate",
+    liveUrl: "https://agentgate-visitor.onrender.com",
+    featured: true,
+    stackSummary: "React + FastAPI + SQLite",
+    features: [
+      { icon: "wallet", title: "Spending limits", description: "Each payment must fit the account holder's budget and approved payee list." },
+      { icon: "inbox", title: "Approval inbox", description: "When a payment needs review, the account holder can approve or reject it before funds move." },
+      { icon: "audit", title: "Verifiable audit trail", description: "Signed, linked records let reviewers trace each decision and detect altered entries." },
+    ],
+  },
+  {
     id: "krishi-market",
     title: "Krishi Market",
     description:
@@ -76,9 +93,15 @@ export const projects = [
     ],
     githubUrl: "https://github.com/syedsaqif/krishi-market-showcase",
     liveUrl: "https://krishimarket-frontend.onrender.com/",
+    stackSummary: "Next.js + FastAPI + PostgreSQL",
+    features: [
+      { icon: "sprout", title: "Direct Farmer-to-Buyer Portal", description: "Marketplace interface enabling direct crop listings and buyer inquiries without complex distribution channels." },
+      { icon: "trend", title: "Transparent Price Discovery", description: "Clear commodity price visibility to assist farmers and buyers with informed transactions." },
+      { icon: "cpu", title: "Full-Stack Architecture", description: "Next.js App Router client connected to a Python FastAPI backend with PostgreSQL database." },
+    ],
     featured: true,
   },
-];
+] as const;
 
 // ─── Experience & Achievements ───────────────────────────────
 // Empty until confirmed achievements are ready
